@@ -9,136 +9,147 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap">
 <style>
 :root {
-  --wall: #cdb9a3; --wall-2: #e9ddcf; --glow: #fff6e6; --blob-1: #e7b48f; --blob-2: #b9c79a; --blob-3: #e9a7a0;
-  --ink: #2a2019; --ink-2: rgba(42,32,25,.64); --ink-3: rgba(42,32,25,.38);
-  --glass: rgba(255,250,244,.22); --glass-edge: rgba(255,255,255,.58); --card: rgba(255,252,248,.55); --card-hi: rgba(255,255,255,.82);
-  --shadow: rgba(70,40,20,.2); --me: #e2583a; --good: #1f9a72; --good-bg: rgba(31,154,114,.14); --bad: #c8452c; --bad-bg: rgba(226,88,58,.13); --warn: #a8670f;
-  --solid: #2a2019; --solid-fg: #fbf5ee;
+  --wall: #e8dfd3; --wall-2: #f4eee6; --glow: #fffaf3; --blob-1: #e9c9ad; --blob-2: #d9d3c2; --blob-3: #e6c3b8;
+  --ink: #1f1813; --ink-2: rgba(31,24,19,.62); --ink-3: rgba(31,24,19,.36); --hair: rgba(31,24,19,.1);
+  --glass: rgba(255,252,248,.46); --glass-edge: rgba(255,255,255,.7); --stage: linear-gradient(180deg, rgba(255,255,255,.7), rgba(250,244,236,.55)); --card-hi: #fffdfa;
+  --shadow: rgba(60,36,18,.14); --me: #c4572f; --me-soft: rgba(196,87,47,.12); --good: #2f7d5f; --bad: #b2482c; --warn: #b07a2a;
+  --solid: #1f1813; --solid-fg: #faf5ee;
+  --w1: #c4572f; --w2: #e2b07a; --w3: #8a9b7a; --w4: #efe2c9; --w5: #3f4a3c; --w6: #d98c6a;
   --f-ui: "Onest","Segoe UI",system-ui,sans-serif; --f-num: "Geist Mono",ui-monospace,monospace; --f-serif: "Instrument Serif",Georgia,serif;
-  --r-lg: 26px; --r-md: 16px; --r-pill: 999px;
+  --r-lg: 22px; --r-md: 14px; --r-pill: 999px;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
-  --wall: #2a1f19; --wall-2: #3b2c22; --glow: #6b4326; --blob-1: #6a3a22; --blob-2: #34402a; --blob-3: #5a2a2a;
-  --ink: #f6ece2; --ink-2: rgba(246,236,226,.68); --ink-3: rgba(246,236,226,.38);
-  --glass: rgba(34,24,18,.34); --glass-edge: rgba(255,255,255,.14); --card: rgba(48,36,28,.58); --card-hi: rgba(70,54,42,.8);
-  --shadow: rgba(0,0,0,.45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79,209,161,.14); --bad: #ff8a6a; --bad-bg: rgba(255,122,85,.16); --warn: #f0b45a;
-  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark } }
+  --wall: #171210; --wall-2: #201915; --glow: #3a2618; --blob-1: #4a2a1a; --blob-2: #2a2a22; --blob-3: #3a201c;
+  --ink: #f3ebe1; --ink-2: rgba(243,235,225,.64); --ink-3: rgba(243,235,225,.34); --hair: rgba(243,235,225,.1);
+  --glass: rgba(30,23,19,.5); --glass-edge: rgba(255,255,255,.08); --stage: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); --card-hi: #2a211b;
+  --shadow: rgba(0,0,0,.5); --me: #e9825a; --me-soft: rgba(233,130,90,.14); --good: #6fc59f; --bad: #ef8a6c; --warn: #e6b464;
+  --solid: #f3ebe1; --solid-fg: #1a1410; --w4: #4a3f33; --w5: #b9c4a8; color-scheme: dark } }
 :root[data-theme=dark] {
-  --wall: #2a1f19; --wall-2: #3b2c22; --glow: #6b4326; --blob-1: #6a3a22; --blob-2: #34402a; --blob-3: #5a2a2a;
-  --ink: #f6ece2; --ink-2: rgba(246,236,226,.68); --ink-3: rgba(246,236,226,.38);
-  --glass: rgba(34,24,18,.34); --glass-edge: rgba(255,255,255,.14); --card: rgba(48,36,28,.58); --card-hi: rgba(70,54,42,.8);
-  --shadow: rgba(0,0,0,.45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79,209,161,.14); --bad: #ff8a6a; --bad-bg: rgba(255,122,85,.16); --warn: #f0b45a;
-  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark }
+  --wall: #171210; --wall-2: #201915; --glow: #3a2618; --blob-1: #4a2a1a; --blob-2: #2a2a22; --blob-3: #3a201c;
+  --ink: #f3ebe1; --ink-2: rgba(243,235,225,.64); --ink-3: rgba(243,235,225,.34); --hair: rgba(243,235,225,.1);
+  --glass: rgba(30,23,19,.5); --glass-edge: rgba(255,255,255,.08); --stage: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); --card-hi: #2a211b;
+  --shadow: rgba(0,0,0,.5); --me: #e9825a; --me-soft: rgba(233,130,90,.14); --good: #6fc59f; --bad: #ef8a6c; --warn: #e6b464;
+  --solid: #f3ebe1; --solid-fg: #1a1410; --w4: #4a3f33; --w5: #b9c4a8; color-scheme: dark }
 * { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px }
-body { margin: 0; background: var(--wall); color: var(--ink); font: 14px/1.55 var(--f-ui); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 14px/1.6 var(--f-ui); -webkit-font-smoothing: antialiased; overflow-x: hidden }
 button { font: inherit; color: inherit }
-.room { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: radial-gradient(70% 55% at 50% 0%, var(--glow), transparent 70%), linear-gradient(180deg, var(--wall-2), var(--wall)) }
-.room i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .7 }
-.room i:nth-child(1) { left: -10%; top: 8%; width: 46vmax; height: 46vmax; background: var(--blob-1) }
-.room i:nth-child(2) { right: -14%; top: 40%; width: 50vmax; height: 50vmax; background: var(--blob-2) }
-.room i:nth-child(3) { left: 25%; bottom: -26%; width: 40vmax; height: 40vmax; background: var(--blob-3); opacity: .5 }
-.glass { background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-edge); box-shadow: 0 20px 60px -24px var(--shadow) }
-.app { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 16px }
-.bar { position: sticky; top: 12px; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 10px; border-radius: var(--r-pill) }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; font-weight: 600; margin-right: auto }
-.brand b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--solid); color: var(--solid-fg); font-size: 11px }
-.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
+a { color: inherit }
+.room { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: radial-gradient(80% 60% at 50% -10%, var(--glow), transparent 70%), linear-gradient(180deg, var(--wall-2), var(--wall)) }
+.room i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55 }
+.room i:nth-child(1) { left: -12%; top: 6%; width: 44vmax; height: 44vmax; background: var(--blob-1) }
+.room i:nth-child(2) { right: -16%; top: 42%; width: 48vmax; height: 48vmax; background: var(--blob-2) }
+.room i:nth-child(3) { left: 28%; bottom: -30%; width: 38vmax; height: 38vmax; background: var(--blob-3); opacity: .4 }
+.room::after { content: ""; position: absolute; inset: 0; opacity: .05; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") }
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(30px) saturate(140%); backdrop-filter: blur(30px) saturate(140%); border: 1px solid var(--glass-edge); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 24px 60px -30px var(--shadow) }
+.app { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 14px max(18px, env(safe-area-inset-right)) 48px max(18px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 18px }
+.bar { position: sticky; top: 14px; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 8px; border-radius: var(--r-pill) }
+.brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 600; font-size: 13.5px; margin-right: auto }
+.brand b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--solid); color: var(--solid-fg); font-size: 10.5px; letter-spacing: .02em }
+.chips { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none }
 .chips::-webkit-scrollbar { display: none }
-.chip { flex: none; border: 0; cursor: pointer; padding: 7px 13px; border-radius: var(--r-pill); background: transparent; font-weight: 500; font-size: 13px; color: var(--ink-2) }
+.chip { flex: none; border: 0; cursor: pointer; padding: 7px 13px; border-radius: var(--r-pill); background: transparent; font-weight: 500; font-size: 13px; color: var(--ink-2); transition: background .2s, color .2s }
+.chip:hover { color: var(--ink) }
 .chip[aria-pressed=true] { background: var(--solid); color: var(--solid-fg) }
-.hero { border-radius: var(--r-lg); padding: clamp(24px, 5vw, 56px) }
-.hero h1 { margin: 0; font: 400 clamp(44px, 8vw, 92px)/.95 var(--f-serif); letter-spacing: -.01em }
-.hero p { margin: 14px 0 0; max-width: 60ch; color: var(--ink-2); font-size: clamp(15px, 1.8vw, 17px) }
-.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
-.legend span { font-size: 12px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--card); border: 1px solid var(--glass-edge) }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px }
-.p { border-radius: var(--r-lg); padding: 18px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 90px }
-.p header { display: flex; align-items: baseline; gap: 10px }
-.p .n { font: 500 12px var(--f-num); color: var(--ink-3) }
-.p h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em }
-.p .tag { margin-left: auto; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3) }
-.p .what { margin: 0; color: var(--ink-2) }
-.demo { position: relative; min-height: 196px; border-radius: var(--r-md); background: var(--card); border: 1px solid var(--glass-edge); padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; overflow: hidden }
-.rules { display: grid; gap: 6px; font-size: 13px }
-.rules div { padding: 8px 10px; border-radius: 12px }
-.rules .ok { background: var(--good-bg) } .rules .no { background: var(--bad-bg) }
-.rules b { font-weight: 600; margin-right: 4px }
-.btn { border: 0; cursor: pointer; padding: 9px 16px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); font-weight: 600; font-size: 13px; transition: transform .15s }
-.btn:active { transform: scale(.96) }
+.hero { border-radius: var(--r-lg); padding: clamp(28px, 6vw, 72px) clamp(22px, 6vw, 72px) clamp(26px, 5vw, 56px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: end }
+.eyebrow { font: 500 11px var(--f-num); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3) }
+.hero h1 { margin: 14px 0 0; font: 400 clamp(46px, 7.4vw, 96px)/.92 var(--f-serif); letter-spacing: -.015em }
+.hero h1 em { color: var(--me) }
+.hero p { margin: 20px 0 0; max-width: 46ch; color: var(--ink-2); font-size: clamp(15px, 1.6vw, 16.5px) }
+.toc { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 28px; font-size: 13px }
+.toc li { break-inside: avoid; border-top: 1px solid var(--hair) }
+.toc a { display: flex; gap: 10px; padding: 7px 0; text-decoration: none; color: var(--ink-2); transition: color .2s }
+.toc a:hover { color: var(--ink) }
+.toc span { font: 11px/1.9 var(--f-num); color: var(--ink-3); min-width: 18px }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 18px }
+.p { border-radius: var(--r-lg); padding: 22px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 90px }
+.p header { display: flex; align-items: center; gap: 10px }
+.p .n { font: 500 11px var(--f-num); color: var(--ink-3); letter-spacing: .04em }
+.p .tag { margin-left: auto; font: 500 10.5px var(--f-num); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 4px 9px; border: 1px solid var(--hair); border-radius: var(--r-pill) }
+.p h2 { margin: -4px 0 0; font: 400 30px/1.05 var(--f-serif); letter-spacing: -.01em }
+.p .what { margin: 0; color: var(--ink-2); min-height: 4.8em }
+.demo { position: relative; height: 230px; border-radius: var(--r-md); background: var(--stage); border: 1px solid var(--glass-edge); box-shadow: 0 1px 2px rgba(0,0,0,.03) inset; padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; overflow: hidden }
+.rules { display: grid; gap: 10px; font-size: 13px; padding-top: 4px; border-top: 1px solid var(--hair) }
+.rules div { display: grid; grid-template-columns: 58px 1fr; gap: 8px; color: var(--ink-2); padding-top: 10px }
+.rules div + div { padding-top: 0 }
+.rules b { font: 500 10.5px/2 var(--f-num); letter-spacing: .1em; text-transform: uppercase }
+.rules .ok b { color: var(--good) } .rules .no b { color: var(--bad) }
+.btn { border: 0; cursor: pointer; padding: 9px 18px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); font-weight: 500; font-size: 13px; letter-spacing: .01em; box-shadow: 0 6px 16px -8px var(--shadow); transition: transform .15s, opacity .2s }
+.btn:hover { opacity: .9 }
+.btn:active { transform: scale(.97) }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-3) }
-.btn.go { background: var(--good); color: #fff }
+.btn.go { background: var(--me); color: #fff }
 .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center }
-.big { font: 600 34px/1 var(--f-num); letter-spacing: -.04em }
+.big { font: 500 36px/1 var(--f-num); letter-spacing: -.05em }
 .small { font-size: 12px; color: var(--ink-2) }
+.label { font: 500 10.5px var(--f-num); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3) }
+.serif { font: 400 28px/1.1 var(--f-serif) }
 .num { font-family: var(--f-num); font-variant-numeric: tabular-nums }
-.seg { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--card-hi); gap: 2px }
-.seg button { border: 0; cursor: pointer; background: transparent; padding: 6px 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; color: var(--ink-2) }
+.seg { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--card-hi); box-shadow: inset 0 0 0 1px var(--hair); gap: 2px }
+.seg button { border: 0; cursor: pointer; background: transparent; padding: 6px 13px; border-radius: var(--r-pill); font-size: 12px; font-weight: 500; color: var(--ink-2); transition: .2s }
 .seg button[aria-pressed=true] { background: var(--solid); color: var(--solid-fg) }
-/* 1 wheel */
-.wheel { width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(#f4a259 0 45deg, #e2583a 0 90deg, #8cb369 0 135deg, #f4e285 0 180deg, #5b8e7d 0 225deg, #bc4b51 0 270deg, #f4a259 0 315deg, #8cb369 0); border: 5px solid var(--card-hi); transition: transform 2.4s cubic-bezier(.15,.85,.2,1); box-shadow: 0 10px 24px -10px var(--shadow) }
-.pin { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border: 9px solid transparent; border-top: 14px solid var(--ink) }
-/* 3 plans, 7 decoy */
+svg.ic { display: block }
+.wheel { width: 132px; height: 132px; border-radius: 50%; background: conic-gradient(var(--w1) 0 45deg, var(--w4) 0 90deg, var(--w3) 0 135deg, var(--w2) 0 180deg, var(--w5) 0 225deg, var(--w4) 0 270deg, var(--w6) 0 315deg, var(--w2) 0); box-shadow: 0 0 0 5px var(--card-hi), 0 0 0 6px var(--hair), 0 18px 30px -16px var(--shadow); transition: transform 2.4s cubic-bezier(.15,.85,.2,1); position: relative }
+.wheel::after { content: ""; position: absolute; inset: 42%; border-radius: 50%; background: var(--card-hi); box-shadow: 0 0 0 1px var(--hair) }
+.pin { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border: 8px solid transparent; border-top: 13px solid var(--ink); z-index: 2 }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100% }
-.plan { border-radius: 12px; padding: 10px 6px; background: var(--card-hi); border: 2px solid transparent; font-size: 12px; transition: opacity .3s, transform .3s }
-.plan b { display: block; font: 600 17px var(--f-num) }
-.plan.hot { border-color: var(--me) }
+.plan { border-radius: 12px; padding: 11px 6px; background: var(--card-hi); box-shadow: inset 0 0 0 1px var(--hair); font-size: 11.5px; color: var(--ink-2); transition: opacity .3s, transform .3s }
+.plan b { display: block; font: 500 18px var(--f-num); color: var(--ink); letter-spacing: -.03em; margin: 2px 0 }
+.plan.hot { box-shadow: inset 0 0 0 1.5px var(--me); background: var(--me-soft) }
 .plan s { color: var(--ink-3) }
-.plan.gone { opacity: .25; transform: scale(.94) }
-/* 4 gift */
-.gift { font-size: 46px; cursor: pointer; transition: transform .3s; border: 0; background: none; line-height: 1 }
-.gift.open { transform: scale(1.15) rotate(-8deg) }
-/* 6 ikea */
-.mug { width: 84px; height: 92px; border-radius: 10px 10px 22px 22px; position: relative; transition: background .2s }
-.mug::after { content: ""; position: absolute; right: -22px; top: 22px; width: 26px; height: 36px; border: 8px solid; border-color: inherit; border-left: 0; border-radius: 0 18px 18px 0 }
-.dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--card-hi); cursor: pointer; padding: 0 }
-.dot[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px }
-/* 8 commit */
+.plan.gone { opacity: .22; transform: scale(.94) }
+.gift { border: 0; background: none; cursor: pointer; padding: 0; transition: transform .4s cubic-bezier(.2,.9,.3,1.3) }
+.gift .lid { transition: transform .4s cubic-bezier(.2,.9,.3,1.3); transform-origin: 50% 100% }
+.gift.open .lid { transform: translateY(-10px) rotate(-12deg) }
+.pop { opacity: 0; transform: translateY(6px); transition: .4s }
+.pop.on { opacity: 1; transform: none }
+.mug { width: 80px; height: 86px; border-radius: 8px 8px 20px 20px; position: relative; transition: background .25s; box-shadow: inset -10px 0 0 rgba(0,0,0,.08) }
+.mug::after { content: ""; position: absolute; right: -21px; top: 20px; width: 24px; height: 34px; border: 7px solid; border-color: inherit; border-left: 0; border-radius: 0 16px 16px 0 }
+.dot { width: 22px; height: 22px; border-radius: 50%; border: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); cursor: pointer; padding: 0 }
+.dot[aria-pressed=true] { outline: 1.5px solid var(--ink); outline-offset: 3px }
 .steps { display: grid; gap: 6px; width: 100%; text-align: left }
-.step { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--card-hi); border: 0; cursor: pointer; text-align: left; font-size: 13px }
-.step i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink-3); flex: none; font-style: normal; display: grid; place-items: center; font-size: 11px; color: #fff }
-.step.done i { background: var(--good); border-color: var(--good) }
+.step { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--card-hi); box-shadow: inset 0 0 0 1px var(--hair); border: 0; cursor: pointer; text-align: left; font-size: 13px }
+.step i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-3); flex: none; font-style: normal; display: grid; place-items: center; font-size: 10px; color: #fff; transition: .2s }
+.step.done { color: var(--ink-2) }
+.step.done i { background: var(--good); box-shadow: none }
 .step:disabled { opacity: .4; cursor: default }
-/* 10 stamps */
-.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
-.stamp { width: 30px; height: 30px; border-radius: 50%; border: 2px dashed var(--ink-3); display: grid; place-items: center; font-size: 14px }
-.stamp.on { border: 0; background: var(--me); color: #fff }
-.bar2 { width: 100%; height: 8px; border-radius: 8px; background: var(--card-hi); overflow: hidden }
-.bar2 i { display: block; height: 100%; background: var(--me); border-radius: 8px; transition: width .4s }
-/* 11 curiosity */
-.blur { filter: blur(6px); transition: filter .4s; user-select: none }
+.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px }
+.stamp { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-3); display: grid; place-items: center; transition: .25s }
+.stamp.on { background: var(--me); box-shadow: none }
+.stamp.on::after { content: ""; width: 9px; height: 5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: translateY(-1px) rotate(-45deg) }
+.bar2 { width: 100%; height: 6px; border-radius: 6px; background: var(--hair); overflow: hidden }
+.bar2 i { display: block; height: 100%; background: var(--me); border-radius: 6px; transition: width .4s }
+.blur { filter: blur(6px); transition: filter .5s; user-select: none; max-width: 28ch }
 .blur.show { filter: none }
-/* 13 trigger */
-.notif { display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 14px; background: var(--card-hi); box-shadow: 0 10px 24px -14px var(--shadow); transform: translateY(-140%); opacity: 0; transition: .5s cubic-bezier(.2,.9,.3,1.2); position: absolute; top: 12px; left: 12px; right: 12px }
+.notif { display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 14px; background: var(--card-hi); box-shadow: 0 0 0 1px var(--hair), 0 14px 28px -16px var(--shadow); transform: translateY(-140%); opacity: 0; transition: .5s cubic-bezier(.2,.9,.3,1.2); position: absolute; top: 12px; left: 12px; right: 12px }
 .notif.on { transform: none; opacity: 1 }
-.notif b { display: block; font-size: 13px }
-.app-ic { width: 32px; height: 32px; border-radius: 9px; background: var(--good); display: grid; place-items: center; color: #fff; flex: none }
-select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--ink-3); background: var(--card-hi); color: var(--ink) }
-/* 15 plant */
-.plant { font-size: 54px; line-height: 1; transition: filter .6s, transform .6s }
-.meter { width: 70%; height: 8px; border-radius: 8px; background: var(--card-hi); overflow: hidden }
+.notif b { display: block; font-size: 13px; font-weight: 600 }
+.app-ic { width: 30px; height: 30px; border-radius: 8px; background: var(--good); display: grid; place-items: center; color: #fff; flex: none }
+select { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 10px; border: 0; box-shadow: inset 0 0 0 1px var(--hair); background: var(--card-hi); color: var(--ink) }
+.plant { transition: transform .6s, filter .6s }
+.meter { width: 64%; height: 6px; border-radius: 6px; background: var(--hair); overflow: hidden }
 .meter i { display: block; height: 100%; transition: width .3s, background .3s }
-/* 17 status */
-.tier { display: flex; gap: 8px; justify-content: center }
-.tier span { padding: 5px 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; background: var(--card-hi); opacity: .4; transition: .3s }
-.tier span.on { opacity: 1; box-shadow: inset 0 0 0 2px currentColor }
-/* 18 ratings */
-.rate { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; width: 100%; text-align: left }
-.rate .big { font-size: 46px }
-.lines { display: grid; gap: 4px }
-.lines div { display: grid; grid-template-columns: 34px 1fr; gap: 6px; align-items: center; font: 10px var(--f-num); color: var(--ink-3) }
-/* 19 share card */
-.share { width: 100%; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, var(--me), #f4a259); color: #fff; text-align: left }
-.share b { display: block; font: 600 26px var(--f-num) }
-.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); opacity: 0; z-index: 20; padding: 10px 16px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); font-weight: 600; font-size: 13px; transition: .25s; pointer-events: none }
+.tier { display: flex; gap: 6px; justify-content: center }
+.tier span { display: flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: var(--r-pill); font-size: 12px; font-weight: 500; background: var(--card-hi); box-shadow: inset 0 0 0 1px var(--hair); opacity: .45; transition: .3s }
+.tier span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor }
+.tier span.on { opacity: 1; box-shadow: inset 0 0 0 1.5px currentColor }
+.rate { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; width: 100%; text-align: left }
+.rate .big { font: 400 56px/1 var(--f-serif); letter-spacing: -.02em }
+.lines { display: grid; gap: 5px }
+.lines div { display: grid; grid-template-columns: 12px 1fr; gap: 8px; align-items: center; font: 10px var(--f-num); color: var(--ink-3) }
+.share { width: 100%; max-width: 260px; padding: 16px; border-radius: 16px; background: linear-gradient(140deg, #2b1d15, #5a2f1d 60%, #c4572f); color: #fbf3ea; text-align: left; box-shadow: 0 18px 30px -18px rgba(60,30,10,.6) }
+.share b { display: block; font: 400 34px/1.05 var(--f-serif); margin: 6px 0 2px }
+.toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); opacity: 0; z-index: 20; padding: 10px 18px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); font-weight: 500; font-size: 13px; transition: .25s; pointer-events: none; box-shadow: 0 12px 30px -12px var(--shadow) }
 .toast.on { opacity: 1; transform: translate(-50%, 0) }
-footer { border-radius: var(--r-lg); padding: 18px 22px; color: var(--ink-2); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between }
-footer a { color: inherit }
-.theme { border: 0; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; background: var(--card-hi); flex: none }
+footer { border-radius: var(--r-lg); padding: 18px 24px; color: var(--ink-2); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between }
+.theme { border: 0; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; background: var(--card-hi); box-shadow: inset 0 0 0 1px var(--hair); flex: none; display: grid; place-items: center }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); align-items: start } }
 @media (max-width: 640px) {
   .bar { border-radius: 22px; flex-wrap: wrap; padding: 8px }
   .chips { order: 3; width: 100% }
-  .p { padding: 14px }
+  .p { padding: 18px }
+  .p .what { min-height: 0 }
+  .toc { columns: 1 }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important } }
 </style>
@@ -149,13 +160,16 @@ footer a { color: inherit }
   <header class="bar glass">
     <a class="brand" href="https://chasebuilds.github.io"><b>CB</b><span>Chase Builds</span></a>
     <nav class="chips" id="chips" aria-label="Filter principles"></nav>
-    <button class="theme" id="theme" type="button" aria-label="Switch light or dark">◐</button>
+    <button class="theme" id="theme" type="button" aria-label="Switch light or dark"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 1a6 6 0 0 1 0 12z" fill="currentColor"/></svg></button>
   </header>
 
   <section class="hero glass">
-    <h1>Psychology principles for building</h1>
-    <p>Twenty ideas that shape how people use apps and websites. Each card has a small live example you can tap, then two lines: how to use it to help people, and the version that crosses into tricking them.</p>
-    <div class="legend"><span>Hook: get the first tap</span><span>Value: how choices feel</span><span>Urgency: why now</span><span>Habit: why they return</span><span>Social: what others do</span></div>
+    <div>
+      <div class="eyebrow">A field guide, 20 entries</div>
+      <h1>Psychology principles for <em>building</em></h1>
+      <p>The ideas behind why people tap, choose, come back and share. Each one has a small live example to try, how to use it to help people, and where it turns into tricking them.</p>
+    </div>
+    <ol class="toc" id="toc"></ol>
   </section>
 
   <main class="grid" id="grid"></main>
@@ -174,12 +188,12 @@ const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.
 // Each principle: name, group, one-line idea, live demo (html + wire), and the honest and dishonest uses.
 const P = [
   { name: "Variable reward", g: "Hook", what: "A reward you can't predict pulls harder than a fixed one. It is why people keep checking feeds.",
-    html: `<div class="pin"></div><div class="wheel" data-w></div><button class="btn" data-spin>Daily spin</button><div class="small" data-out>Tap to spin</div>`,
+    html: `<div style="position:relative"><div class="pin"></div><div class="wheel" data-w></div></div><button class="btn" data-spin>Daily spin</button><div class="small" data-out>Tap to spin</div>`,
     wire(d) { let deg = 0; const prizes = [10, 50, 5, 100, 20, 5, 25, 50];
       $("[data-spin]", d).onclick = () => { const i = Math.floor(Math.random() * 8); deg += 1440 + (360 - i * 45 - 22); $("[data-w]", d).style.transform = `rotate(${deg}deg)`; $("[data-out]", d).textContent = "Spinning..."; setTimeout(() => $("[data-out]", d).textContent = `You won ${prizes[i]} coins`, 2400); }; },
     ok: "Surprise extras on top of something already worth using, like a bonus tip after a lesson.", no: "Loot boxes and slot-machine loops that turn the app itself into gambling." },
   { name: "Loss aversion", g: "Value", what: "Losing something feels about twice as bad as gaining the same thing feels good.",
-    html: `<div class="big num">🔥 12</div><div class="small">day streak</div><div class="seg"><button aria-pressed="true" data-f="gain">Gain framing</button><button data-f="loss">Loss framing</button></div><div data-msg style="font-weight:600">Practice today to reach 13 days.</div>`,
+    html: `<div class="row" style="align-items:center;gap:10px"><svg class="ic" width="26" height="32" viewBox="0 0 26 32"><path d="M13 1c1 6 9 9 9 18a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-11 2-15z" fill="var(--me)"/><path d="M13 16c2 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2 0-4 0-6z" fill="#f2c27a"/></svg><span class="big">12</span></div><div class="label">day streak</div><div class="seg"><button aria-pressed="true" data-f="gain">Gain framing</button><button data-f="loss">Loss framing</button></div><div data-msg style="font-weight:600">Practice today to reach 13 days.</div>`,
     wire(d) { const m = { gain: "Practice today to reach 13 days.", loss: "Practice today or lose your 12-day streak." };
       d.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { d.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("[data-msg]", d).textContent = m[b.dataset.f]; }); },
     ok: "Protect progress people earned, like a streak freeze or an autosave warning.", no: "Threatening to delete work or rewards to stop someone from leaving." },
@@ -188,16 +202,16 @@ const P = [
     wire(d) { d.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const on = b.dataset.a === "1"; d.querySelectorAll("[data-a]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("[data-s]", d).style.display = on ? "" : "none"; $("[data-top]", d).classList.toggle("gone", !on); $("[data-msg]", d).textContent = on ? "Next to 300, 90 looks small." : "Alone, 90 is just 90."; }); },
     ok: "Show the real full option first so people can compare honestly.", no: "A fake 'was' price that never existed." },
   { name: "Reciprocity", g: "Value", what: "Give something first and people feel they owe you one back.",
-    html: `<button class="gift" data-g aria-label="Open gift">🎁</button><div class="big num" data-c style="opacity:0">+50</div><div class="small">dice rolls</div><button class="btn go" data-col>Collect</button>`,
-    wire(d) { $("[data-col]", d).onclick = $("[data-g]", d).onclick = () => { $("[data-g]", d).classList.add("open"); $("[data-c]", d).style.opacity = 1; toast("+50 dice rolls collected"); }; },
+    html: `<button class="gift" data-g aria-label="Open gift"><svg class="ic" width="70" height="66" viewBox="0 0 70 66"><g class="lid"><rect x="5" y="16" width="60" height="14" rx="3" fill="var(--w1)"/><rect x="31" y="16" width="8" height="14" fill="#f2c27a"/><path d="M35 16c-6-12-18-10-14-3 2 3 9 3 14 3zm0 0c6-12 18-10 14-3-2 3-9 3-14 3z" fill="none" stroke="#f2c27a" stroke-width="4"/></g><rect x="9" y="30" width="52" height="34" rx="3" fill="var(--w6)"/><rect x="31" y="30" width="8" height="34" fill="#f2c27a"/></svg></button><div class="pop" data-c><span class="big">+50</span> <span class="small">dice rolls</span></div><button class="btn go" data-col>Collect</button>`,
+    wire(d) { $("[data-col]", d).onclick = $("[data-g]", d).onclick = () => { $("[data-g]", d).classList.add("open"); $("[data-c]", d).classList.add("on"); toast("+50 dice rolls collected"); }; },
     ok: "A free template, sample or useful tool with no strings.", no: "A 'free gift' that quietly signs people up for something." },
   { name: "FOMO", g: "Urgency", what: "Fear of missing out makes a closing window feel bigger than it is.",
-    html: `<div class="small">Spring event ends in</div><div class="big num" data-t>02:00:00</div><button class="btn" data-j>Join event</button>`,
+    html: `<div class="label">Spring event ends in</div><div class="big num" data-t>02:00:00</div><button class="btn" data-j>Join event</button>`,
     wire(d) { let s = 7200; setInterval(() => { s = s > 0 ? s - 1 : 7200; const h = String(s / 3600 | 0).padStart(2, 0), m = String(s / 60 % 60 | 0).padStart(2, 0), x = String(s % 60).padStart(2, 0); $("[data-t]", d).textContent = `${h}:${m}:${x}`; }, 1000); $("[data-j]", d).onclick = () => toast("You're in"); },
     ok: "Real deadlines, like an event that truly ends or seats that truly sell out.", no: "A timer that resets every time the page loads." },
   { name: "IKEA effect", g: "Value", what: "People value what they helped make more than what they were handed.",
-    html: `<div class="mug" data-m style="background:#e2583a;border-color:#e2583a"></div><div class="row" data-dots></div><div class="small" data-msg>Pick a color. It's your mug now.</div>`,
-    wire(d) { const cs = ["#e2583a", "#5b8e7d", "#f4a259", "#6b6bd6", "#2a2019"]; const box = $("[data-dots]", d);
+    html: `<div class="mug" data-m style="background:#c4572f;border-color:#c4572f"></div><div class="row" data-dots></div><div class="small" data-msg>Pick a color. It's your mug now.</div>`,
+    wire(d) { const cs = ["#c4572f", "#8a9b7a", "#e2b07a", "#5f6f8f", "#2a211b"]; const box = $("[data-dots]", d);
       cs.forEach((c, i) => { const b = document.createElement("button"); b.className = "dot"; b.style.background = c; b.setAttribute("aria-label", "Color " + (i + 1)); b.setAttribute("aria-pressed", i === 0); b.onclick = () => { box.querySelectorAll(".dot").forEach((x) => x.setAttribute("aria-pressed", x === b)); Object.assign($("[data-m]", d).style, { background: c, borderColor: c }); $("[data-msg]", d).textContent = "Nice. You made that."; }; box.append(b); }); },
     ok: "Let people set up their space: a profile, a theme, their own first project.", no: "Making setup so long people feel stuck once they finish it." },
   { name: "Decoy effect", g: "Value", what: "A third option that nobody should pick makes one of the others look like the obvious deal.",
@@ -207,40 +221,40 @@ const P = [
   { name: "Commitment and consistency", g: "Habit", what: "After a small yes, a bigger yes feels like staying true to yourself.",
     html: `<div class="steps" data-st></div>`,
     wire(d) { const s = ["Pick a goal", "Try one 2-minute lesson", "Set a weekly plan"]; const box = $("[data-st]", d); let n = 0;
-      const draw = () => { box.innerHTML = s.map((t, i) => `<button class="step ${i < n ? "done" : ""}" ${i > n ? "disabled" : ""} data-i="${i}"><i>${i < n ? "✓" : ""}</i>${t}</button>`).join(""); box.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => { if (+b.dataset.i === n) { n++; draw(); if (n === 3) toast("All set up"); } }); }; draw(); },
+      const draw = () => { box.innerHTML = s.map((t, i) => `<button class="step ${i < n ? "done" : ""}" ${i > n ? "disabled" : ""} data-i="${i}"><i>${i < n ? `<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ""}</i>${t}</button>`).join(""); box.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => { if (+b.dataset.i === n) { n++; draw(); if (n === 3) toast("All set up"); } }); }; draw(); },
     ok: "Start with a tiny first step that already helps.", no: "Getting a small yes, then hiding a big charge behind it." },
   { name: "Sunk cost", g: "Habit", what: "People keep going so what they already put in doesn't feel wasted.",
-    html: `<div class="small" style="font-weight:600">Out of moves</div><div class="big num">1 left</div><div class="small">jelly to clear</div><button class="btn go" data-m>+5 moves for 9 coins</button>`,
+    html: `<div class="label">Out of moves</div><div class="serif">1 jelly left</div><div class="small">You were this close.</div><button class="btn go" data-m>+5 moves for 9 coins</button>`,
     wire(d) { $("[data-m]", d).onclick = () => toast("This is the pull. You almost had it."); },
     ok: "Show saved progress so people can come back later without starting over.", no: "Selling 'just one more' at the moment someone is most invested." },
   { name: "Endowed progress", g: "Habit", what: "A head start makes people more likely to finish. A card with 2 of 10 stamps beats 0 of 8.",
     html: `<div class="stamps" data-sp></div><div class="bar2"><i data-b></i></div><button class="btn" data-a>Buy a coffee</button>`,
-    wire(d) { let n = 2; const draw = () => { $("[data-sp]", d).innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="stamp ${i < n ? "on" : ""}">${i < n ? "★" : ""}</span>`).join(""); $("[data-b]", d).style.width = n * 10 + "%"; }; draw();
+    wire(d) { let n = 2; const draw = () => { $("[data-sp]", d).innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="stamp ${i < n ? "on" : ""}"></span>`).join(""); $("[data-b]", d).style.width = n * 10 + "%"; }; draw();
       $("[data-a]", d).onclick = () => { n = n >= 10 ? 2 : n + 1; draw(); if (n === 10) toast("Free coffee earned"); }; },
     ok: "Count steps people already did, like 'profile 40% done' after signup.", no: "Fake progress that resets or never reaches the end." },
   { name: "Curiosity gap", g: "Hook", what: "A gap between what you know and what you want to know begs to be closed.",
-    html: `<div style="font-weight:600">The one setting most stores forget</div><p class="blur" data-b style="margin:0">Turn on low-stock alerts so you reorder before you sell out.</p><button class="btn" data-r>Reveal</button>`,
+    html: `<div class="serif" style="font-size:24px">The one setting most stores forget</div><p class="blur" data-b style="margin:0">Turn on low-stock alerts so you reorder before you sell out.</p><button class="btn" data-r>Reveal</button>`,
     wire(d) { $("[data-r]", d).onclick = () => $("[data-b]", d).classList.add("show"); },
     ok: "A teaser that the content behind it fully pays off.", no: "Clickbait where the answer is missing or behind three more clicks." },
   { name: "Framing", g: "Value", what: "The same fact feels different depending on how it's said.",
-    html: `<div class="seg"><button aria-pressed="true" data-f="a">Frame A</button><button data-f="b">Frame B</button></div><div class="big" data-t style="font-size:28px">95% on time</div><div class="small">Same deliveries. Same numbers.</div>`,
+    html: `<div class="seg"><button aria-pressed="true" data-f="a">Frame A</button><button data-f="b">Frame B</button></div><div class="serif" data-t>95% on time</div><div class="small">Same deliveries. Same numbers.</div>`,
     wire(d) { const t = { a: "95% on time", b: "1 in 20 late" }; d.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { d.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("[data-t]", d).textContent = t[b.dataset.f]; }); },
     ok: "Pick the frame that is easiest to understand, like '1 in 20' over '5%'.", no: "Choosing the frame that hides a real risk." },
   { name: "Loading the trigger", g: "Habit", what: "When people choose their own reminder time, they are far more likely to show up.",
-    html: `<div class="notif" data-n><span class="app-ic">✓</span><span><b>Time for your 10-minute lesson</b><span class="small">Your reminder</span></span></div><div class="small">Remind me tomorrow at</div><select data-s><option>7:30 AM</option><option>12:00 PM</option><option selected>8:00 PM</option></select><button class="btn" data-set>Set reminder</button>`,
+    html: `<div class="notif" data-n><span class="app-ic"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Time for your 10-minute lesson</b><span class="small">Your reminder</span></span></div><div class="label">Remind me tomorrow at</div><select data-s><option>7:30 AM</option><option>12:00 PM</option><option selected>8:00 PM</option></select><button class="btn" data-set>Set reminder</button>`,
     wire(d) { $("[data-set]", d).onclick = () => { const n = $("[data-n]", d); n.classList.remove("on"); $(".small", n).textContent = "Tomorrow, " + $("[data-s]", d).value; requestAnimationFrame(() => n.classList.add("on")); setTimeout(() => n.classList.remove("on"), 2600); }; },
     ok: "Let people pick when and how often, and make turning it off easy.", no: "Reminders people never asked for, set to the max by default." },
   { name: "Fresh start", g: "Habit", what: "New weeks, months and birthdays feel like a clean slate, so people start things then.",
-    html: `<div class="small" style="font-weight:600;letter-spacing:.06em">MONDAY</div><div style="font:400 30px/1.1 var(--f-serif)">New week. Clean slate.</div><div class="small">Last week doesn't count against you.</div><button class="btn" data-g>Start this week</button>`,
+    html: `<div class="label">Monday, week 48</div><div class="serif">New week.<br>Clean slate.</div><div class="small">Last week doesn't count against you.</div><button class="btn" data-g>Start this week</button>`,
     wire(d) { $("[data-g]", d).onclick = () => toast("Week 1 started"); },
     ok: "Time your 'start again' prompts to Mondays and the first of the month.", no: "Wiping someone's history without asking." },
   { name: "Tamagotchi effect", g: "Habit", what: "People get attached to things that need their care, even digital ones.",
-    html: `<div class="plant" data-p>🌱</div><div class="meter"><i data-m></i></div><button class="btn go" data-w>Water it</button><div class="small" data-s>Thirsty soon</div>`,
-    wire(d) { let w = 70; const draw = () => { const p = $("[data-p]", d); p.textContent = w > 60 ? "🌿" : w > 25 ? "🌱" : "🥀"; p.style.filter = w > 25 ? "" : "grayscale(.7)"; Object.assign($("[data-m]", d).style, { width: w + "%", background: w > 25 ? "var(--good)" : "var(--bad)" }); $("[data-s]", d).textContent = w > 60 ? "Happy" : w > 25 ? "Thirsty soon" : "Needs water"; };
+    html: `<svg class="ic plant" data-p width="80" height="86" viewBox="0 0 80 86"><path d="M40 70V30" stroke="var(--w5)" stroke-width="3" stroke-linecap="round"/><path data-l1 d="M40 46c-14 0-22-8-22-18 12 0 22 6 22 18z" fill="var(--w3)"/><path data-l2 d="M40 38c12 0 20-8 20-18-11 0-20 6-20 18z" fill="var(--w3)"/><path d="M22 66h36l-4 18H26z" fill="var(--w1)"/><rect x="19" y="62" width="42" height="7" rx="2" fill="var(--w6)"/></svg><div class="meter"><i data-m></i></div><button class="btn go" data-w>Water it</button><div class="small" data-s>Thirsty soon</div>`,
+    wire(d) { let w = 70; const draw = () => { const p = $("[data-p]", d); p.style.transform = `rotate(${w > 25 ? 0 : -8}deg) scale(${.85 + w / 650})`; p.style.filter = w > 25 ? "" : "grayscale(.8) brightness(.9)"; $("[data-l2]", d).style.opacity = w > 60 ? 1 : .25; Object.assign($("[data-m]", d).style, { width: w + "%", background: w > 25 ? "var(--good)" : "var(--bad)" }); $("[data-s]", d).textContent = w > 60 ? "Happy" : w > 25 ? "Thirsty soon" : "Needs water"; };
       draw(); setInterval(() => { w = Math.max(0, w - 3); draw(); }, 700); $("[data-w]", d).onclick = () => { w = Math.min(100, w + 35); draw(); }; },
     ok: "A small companion that celebrates real progress, like a plant that grows as you study.", no: "Making people feel guilty or punished for taking a day off." },
   { name: "Scarcity", g: "Urgency", what: "Things seem more valuable when there are only a few left.",
-    html: `<div style="font-weight:600">Hand-thrown mug</div><div class="bar2"><i data-b style="width:30%;background:var(--warn)"></i></div><div class="small" data-l>Only 3 left in stock</div><button class="btn" data-b2>Add to cart</button>`,
+    html: `<div class="serif" style="font-size:24px">Hand-thrown mug</div><div class="bar2"><i data-b style="width:30%"></i></div><div class="small" data-l>Only 3 left in stock</div><button class="btn" data-b2>Add to cart</button>`,
     wire(d) { let n = 3; $("[data-b2]", d).onclick = () => { if (!n) return toast("Sold out"); n--; $("[data-b]", d).style.width = n * 10 + "%"; $("[data-l]", d).textContent = n ? `Only ${n} left in stock` : "Sold out"; toast("Added"); }; },
     ok: "Show real stock counts from your inventory.", no: "'Only 2 left!' on an item you have hundreds of." },
   { name: "Status", g: "Social", what: "People work for visible rank and recognition, not just the reward itself.",
@@ -249,15 +263,15 @@ const P = [
       draw(); $("[data-a]", d).onclick = () => { const before = p; p = p >= 600 ? 120 : p + 60; draw(); if ((before < 300 && p >= 300) || (before < 600 && p >= 600)) toast("Level up"); }; },
     ok: "Badges for real skill or milestones people are proud of.", no: "Tiers you can only reach by paying." },
   { name: "Social proof", g: "Social", what: "When unsure, people copy what others like them did.",
-    html: `<div class="rate"><div><div class="big num">4.8</div><div class="small">out of 5</div></div><div class="lines"><div>★★★★★<span class="bar2"><i style="width:86%"></i></span></div><div>★★★★<span class="bar2"><i style="width:9%"></i></span></div><div>★★★<span class="bar2"><i style="width:3%"></i></span></div><div>★★<span class="bar2"><i style="width:1%"></i></span></div><div>★<span class="bar2"><i style="width:1%"></i></span></div></div></div><div class="small">2,140 ratings from local shops (sample data)</div>`,
+    html: `<div class="rate"><div><div class="big">4.8</div><div class="row" style="justify-content:flex-start;gap:2px;color:var(--me)"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 .5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L5 7.6 2.2 9.1l.6-3.1L.5 3.8l3.1-.4z" fill="currentColor"/></svg><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 .5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L5 7.6 2.2 9.1l.6-3.1L.5 3.8l3.1-.4z" fill="currentColor"/></svg><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 .5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L5 7.6 2.2 9.1l.6-3.1L.5 3.8l3.1-.4z" fill="currentColor"/></svg><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 .5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L5 7.6 2.2 9.1l.6-3.1L.5 3.8l3.1-.4z" fill="currentColor"/></svg><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 .5l1.4 2.9 3.1.4-2.3 2.2.6 3.1L5 7.6 2.2 9.1l.6-3.1L.5 3.8l3.1-.4z" fill="currentColor"/></svg></div></div><div class="lines"><div>5<span class="bar2"><i style="width:86%"></i></span></div><div>4<span class="bar2"><i style="width:9%"></i></span></div><div>3<span class="bar2"><i style="width:3%"></i></span></div><div>2<span class="bar2"><i style="width:1%"></i></span></div><div>1<span class="bar2"><i style="width:1%"></i></span></div></div></div><div class="small">2,140 ratings from local shops (sample data)</div>`,
     wire() {},
     ok: "Real reviews, real counts, including the bad ones.", no: "Fake reviews or '500 people are viewing this' made up on the spot." },
   { name: "Social currency", g: "Social", what: "People share things that make them look good, smart or in the know.",
-    html: `<div class="share"><span style="opacity:.85;font-size:12px">MY YEAR IN READING</span><b>42 books</b><span style="font-size:13px">More than 91% of readers</span></div><button class="btn" data-s>Share my card</button>`,
+    html: `<div class="share"><span class="label" style="color:rgba(251,243,234,.6)">My year in reading</span><b>42 books</b><span style="font-size:12.5px;opacity:.85">More than 91% of readers</span></div><button class="btn" data-s>Share my card</button>`,
     wire(d) { $("[data-s]", d).onclick = async () => { const text = "I read 42 books this year, more than 91% of readers."; try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); toast("Copied to share"); } } catch {} }; },
     ok: "Shareable results people are glad to post, like a year in review.", no: "Posting for people without asking, or nagging them to share." },
   { name: "Identity-based habits", g: "Habit", what: "'I am a runner' sticks better than 'I want to run'. Habits last when they become who you are.",
-    html: `<div class="seg"><button aria-pressed="true" data-f="g">Goal</button><button data-f="i">Identity</button></div><div data-t style="font:400 30px/1.1 var(--f-serif)">I want to read more.</div><div class="small" data-s>A goal you reach and then stop.</div>`,
+    html: `<div class="seg"><button aria-pressed="true" data-f="g">Goal</button><button data-f="i">Identity</button></div><div class="serif" data-t>I want to read more.</div><div class="small" data-s>A goal you reach and then stop.</div>`,
     wire(d) { const t = { g: ["I want to read more.", "A goal you reach and then stop."], i: ["I'm a reader.", "Who you are, so you keep going."] }; d.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { d.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === b)); [$("[data-t]", d).textContent, $("[data-s]", d).textContent] = t[b.dataset.f]; }); },
     ok: "Copy that helps people see themselves as the person they want to be.", no: "Shaming people for not living up to the label." },
 ];
@@ -269,6 +283,7 @@ P.forEach((p, i) => {
   el.className = "p glass"; el.id = id; el.dataset.g = p.g;
   el.innerHTML = `<header><span class="n">${String(i + 1).padStart(2, "0")}</span><h2>${p.name}</h2><span class="tag">${p.g}</span></header><p class="what">${p.what}</p><div class="demo">${p.html}</div><div class="rules"><div class="ok"><b>Use it:</b>${p.ok}</div><div class="no"><b>Don't:</b>${p.no}</div></div>`;
   grid.append(el);
+  $("#toc").insertAdjacentHTML("beforeend", `<li><a href="#${id}"><span>${String(i + 1).padStart(2, "0")}</span>${p.name}</a></li>`);
   p.wire($(".demo", el));
 });
 
