@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Psychology Principles for Building</title>
+<meta name="description" content="20 psychology principles behind apps and websites, each with a live example you can tap, plus how to use it honestly. By Chase Builds.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap">
+<style>
+:root {
+  --wall: #cdb9a3; --wall-2: #e9ddcf; --glow: #fff6e6; --blob-1: #e7b48f; --blob-2: #b9c79a; --blob-3: #e9a7a0;
+  --ink: #2a2019; --ink-2: rgba(42,32,25,.64); --ink-3: rgba(42,32,25,.38);
+  --glass: rgba(255,250,244,.22); --glass-edge: rgba(255,255,255,.58); --card: rgba(255,252,248,.55); --card-hi: rgba(255,255,255,.82);
+  --shadow: rgba(70,40,20,.2); --me: #e2583a; --good: #1f9a72; --good-bg: rgba(31,154,114,.14); --bad: #c8452c; --bad-bg: rgba(226,88,58,.13); --warn: #a8670f;
+  --solid: #2a2019; --solid-fg: #fbf5ee;
+  --f-ui: "Onest","Segoe UI",system-ui,sans-serif; --f-num: "Geist Mono",ui-monospace,monospace; --f-serif: "Instrument Serif",Georgia,serif;
+  --r-lg: 26px; --r-md: 16px; --r-pill: 999px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) {
+  --wall: #2a1f19; --wall-2: #3b2c22; --glow: #6b4326; --blob-1: #6a3a22; --blob-2: #34402a; --blob-3: #5a2a2a;
+  --ink: #f6ece2; --ink-2: rgba(246,236,226,.68); --ink-3: rgba(246,236,226,.38);
+  --glass: rgba(34,24,18,.34); --glass-edge: rgba(255,255,255,.14); --card: rgba(48,36,28,.58); --card-hi: rgba(70,54,42,.8);
+  --shadow: rgba(0,0,0,.45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79,209,161,.14); --bad: #ff8a6a; --bad-bg: rgba(255,122,85,.16); --warn: #f0b45a;
+  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark } }
+:root[data-theme=dark] {
+  --wall: #2a1f19; --wall-2: #3b2c22; --glow: #6b4326; --blob-1: #6a3a22; --blob-2: #34402a; --blob-3: #5a2a2a;
+  --ink: #f6ece2; --ink-2: rgba(246,236,226,.68); --ink-3: rgba(246,236,226,.38);
+  --glass: rgba(34,24,18,.34); --glass-edge: rgba(255,255,255,.14); --card: rgba(48,36,28,.58); --card-hi: rgba(70,54,42,.8);
+  --shadow: rgba(0,0,0,.45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79,209,161,.14); --bad: #ff8a6a; --bad-bg: rgba(255,122,85,.16); --warn: #f0b45a;
+  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark }
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 14px/1.55 var(--f-ui); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+button { font: inherit; color: inherit }
+.room { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: radial-gradient(70% 55% at 50% 0%, var(--glow), transparent 70%), linear-gradient(180deg, var(--wall-2), var(--wall)) }
+.room i { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .7 }
+.room i:nth-child(1) { left: -10%; top: 8%; width: 46vmax; height: 46vmax; background: var(--blob-1) }
+.room i:nth-child(2) { right: -14%; top: 40%; width: 50vmax; height: 50vmax; background: var(--blob-2) }
+.room i:nth-child(3) { left: 25%; bottom: -26%; width: 40vmax; height: 40vmax; background: var(--blob-3); opacity: .5 }
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%); border: 1px solid var(--glass-edge); box-shadow: 0 20px 60px -24px var(--shadow) }
+.app { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 16px }
+.bar { position: sticky; top: 12px; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 10px; border-radius: var(--r-pill) }
+.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; font-weight: 600; margin-right: auto }
+.brand b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--solid); color: var(--solid-fg); font-size: 11px }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none }
+.chips::-webkit-scrollbar { display: none }
+.chip { flex: none; border: 0; cursor: pointer; padding: 7px 13px; border-radius: var(--r-pill); background: transparent; font-weight: 500; font-size: 13px; color: var(--ink-2) }
+.chip[aria-pressed=true] { background: var(--solid); color: var(--solid-fg) }
+.hero { border-radius: var(--r-lg); padding: clamp(24px, 5vw, 56px) }
+.hero h1 { margin: 0; font: 400 clamp(44px, 8vw, 92px)/.95 var(--f-serif); letter-spacing: -.01em }
+.hero p { margin: 14px 0 0; max-width: 60ch; color: var(--ink-2); font-size: clamp(15px, 1.8vw, 17px) }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
+.legend span { font-size: 12px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--card); border: 1px solid var(--glass-edge) }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px }
+.p { border-radius: var(--r-lg); padding: 18px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 90px }
+.p header { display: flex; align-items: baseline; gap: 10px }
+.p .n { font: 500 12px var(--f-num); color: var(--ink-3) }
+.p h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em }
+.p .tag { margin-left: auto; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3) }
+.p .what { margin: 0; color: var(--ink-2) }
+.demo { position: relative; min-height: 196px; border-radius: var(--r-md); background: var(--card); border: 1px solid var(--glass-edge); padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; overflow: hidden }
+.rules { display: grid; gap: 6px; font-size: 13px }
+.rules div { padding: 8px 10px; border-radius: 12px }
+.rules .ok { background: var(--good-bg) } .rules .no { background: var(--bad-bg) }
+.rules b { font-weight: 600; margin-right: 4px }
+.btn { border: 0; cursor: pointer; padding: 9px 16px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); font-weight: 600; font-size: 13px; transition: transform .15s }
+.btn:active { transform: scale(.96) }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink-3) }
+.btn.go { background: var(--good); color: #fff }
+.row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center }
+.big { font: 600 34px/1 var(--f-num); letter-spacing: -.04em }
+.small { font-size: 12px; color: var(--ink-2) }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums }
+.seg { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--card-hi); gap: 2px }
+.seg button { border: 0; cursor: pointer; background: transparent; padding: 6px 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; color: var(--ink-2) }
+.seg button[aria-pressed=true] { background: var(--solid); color: var(--solid-fg) }
+/* 1 wheel */
+.wheel { width: 128px; height: 128px; border-radius: 50%; background: conic-gradient(#f4a259 0 45deg, #e2583a 0 90deg, #8cb369 0 135deg, #f4e285 0 180deg, #5b8e7d 0 225deg, #bc4b51 0 270deg, #f4a259 0 315deg, #8cb369 0); border: 5px solid var(--card-hi); transition: transform 2.4s cubic-bezier(.15,.85,.2,1); box-shadow: 0 10px 24px -10px var(--shadow) }
+.pin { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border: 9px solid transparent; border-top: 14px solid var(--ink) }
+/* 3 plans, 7 decoy */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100% }
+.plan { border-radius: 12px; padding: 10px 6px; background: var(--card-hi); border: 2px solid transparent; font-size: 12px; transition: opacity .3s, transform .3s }
+.plan b { display: block; font: 600 17px var(--f-num) }
+.plan.hot { border-color: var(--me) }
+.plan s { color: var(--ink-3) }
+.plan.gone { opacity: .25; transform: scale(.94) }
+/* 4 gift */
+.gift { font-size: 46px; cursor: pointer; transition: transform .3s; border: 0; background: none; line-height: 1 }
+.gift.open { transform: scale(1.15) rotate(-8deg) }
+/* 6 ikea */
+.mug { width: 84px; height: 92px; border-radius: 10px 10px 22px 22px; position: relative; transition: background .2s }
+.mug::after { content: ""; position: absolute; right: -22px; top: 22px; width: 26px; height: 36px; border: 8px solid; border-color: inherit; border-left: 0; border-radius: 0 18px 18px 0 }
+.dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--card-hi); cursor: pointer; padding: 0 }
+.dot[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px }
+/* 8 commit */
+.steps { display: grid; gap: 6px; width: 100%; text-align: left }
+.step { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--card-hi); border: 0; cursor: pointer; text-align: left; font-size: 13px }
+.step i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink-3); flex: none; font-style: normal; display: grid; place-items: center; font-size: 11px; color: #fff }
+.step.done i { background: var(--good); border-color: var(--good) }
+.step:disabled { opacity: .4; cursor: default }
+/* 10 stamps */
+.stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
+.stamp { width: 30px; height: 30px; border-radius: 50%; border: 2px dashed var(--ink-3); display: grid; place-items: center; font-size: 14px }
+.stamp.on { border: 0; background: var(--me); color: #fff }
+.bar2 { width: 100%; height: 8px; border-radius: 8px; background: var(--card-hi); overflow: hidden }
+.bar2 i { display: block; height: 100%; background: var(--me); border-radius: 8px; transition: width .4s }
+/* 11 curiosity */
+.blur { filter: blur(6px); transition: filter .4s; user-select: none }
+.blur.show { filter: none }
+/* 13 trigger */
+.notif { display: flex; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; border-radius: 14px; background: var(--card-hi); box-shadow: 0 10px 24px -14px var(--shadow); transform: translateY(-140%); opacity: 0; transition: .5s cubic-bezier(.2,.9,.3,1.2); position: absolute; top: 12px; left: 12px; right: 12px }
+.notif.on { transform: none; opacity: 1 }
+.notif b { display: block; font-size: 13px }
+.app-ic { width: 32px; height: 32px; border-radius: 9px; background: var(--good); display: grid; place-items: center; color: #fff; flex: none }
+select { font: inherit; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--ink-3); background: var(--card-hi); color: var(--ink) }
+/* 15 plant */
+.plant { font-size: 54px; line-height: 1; transition: filter .6s, transform .6s }
+.meter { width: 70%; height: 8px; border-radius: 8px; background: var(--card-hi); overflow: hidden }
+.meter i { display: block; height: 100%; transition: width .3s, background .3s }
+/* 17 status */
+.tier { display: flex; gap: 8px; justify-content: center }
+.tier span { padding: 5px 10px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; background: var(--card-hi); opacity: .4; transition: .3s }
+.tier span.on { opacity: 1; box-shadow: inset 0 0 0 2px currentColor }
+/* 18 ratings */
+.rate { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; width: 100%; text-align: left }
+.rate .big { font-size: 46px }
+.lines { display: grid; gap: 4px }
+.lines div { display: grid; grid-template-columns: 34px 1fr; gap: 6px; align-items: center; font: 10px var(--f-num); color: var(--ink-3) }
+/* 19 share card */
+.share { width: 100%; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, var(--me), #f4a259); color: #fff; text-align: left }
+.share b { display: block; font: 600 26px var(--f-num) }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); opacity: 0; z-index: 20; padding: 10px 16px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); font-weight: 600; font-size: 13px; transition: .25s; pointer-events: none }
+.toast.on { opacity: 1; transform: translate(-50%, 0) }
+footer { border-radius: var(--r-lg); padding: 18px 22px; color: var(--ink-2); font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between }
+footer a { color: inherit }
+.theme { border: 0; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; background: var(--card-hi); flex: none }
+@media (max-width: 640px) {
+  .bar { border-radius: 22px; flex-wrap: wrap; padding: 8px }
+  .chips { order: 3; width: 100% }
+  .p { padding: 14px }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important } }
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="app">
+  <header class="bar glass">
+    <a class="brand" href="https://chasebuilds.github.io"><b>CB</b><span>Chase Builds</span></a>
+    <nav class="chips" id="chips" aria-label="Filter principles"></nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch light or dark">◐</button>
+  </header>
+
+  <section class="hero glass">
+    <h1>Psychology principles for building</h1>
+    <p>Twenty ideas that shape how people use apps and websites. Each card has a small live example you can tap, then two lines: how to use it to help people, and the version that crosses into tricking them.</p>
+    <div class="legend"><span>Hook: get the first tap</span><span>Value: how choices feel</span><span>Urgency: why now</span><span>Habit: why they return</span><span>Social: what others do</span></div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <footer class="glass">
+    <span>Made by <a href="https://chasebuilds.github.io">Chase Builds</a>. Every example uses made-up coins, names and numbers.</span>
+    <a href="https://github.com/chasebuilds/psychology-principles">Code on GitHub</a>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const toast = (t) => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 1500); };
+
+// Each principle: name, group, one-line idea, live demo (html + wire), and the honest and dishonest uses.
+const P = [
+  { name: "Variable reward", g: "Hook", what: "A reward you can't predict pulls harder than a fixed one. It is why people keep checking feeds.",
+    html: `<div class="pin"></div><div class="wheel" data-w></div><button class="btn" data-spin>Daily spin</button><div class="small" data-out>Tap to spin</div>`,
+    wire(d) { let deg = 0; const prizes = [10, 50, 5, 100, 20, 5, 25, 50];
+      $("[data-spin]", d).onclick = () => { const i = Math.floor(Math.random() * 8); deg += 1440 + (360 - i * 45 - 22); $("[data-w]", d).style.transform = `rotate(${deg}deg)`; $("[data-out]", d).textContent = "Spinning..."; setTimeout(() => $("[data-out]", d).textContent = `You won ${prizes[i]} coins`, 2400); }; },
+    ok: "Surprise extras on top of something already worth using, like a bonus tip after a lesson.", no: "Loot boxes and slot-machine loops that turn the app itself into gambling." },
+  { name: "Loss aversion", g: "Value", what: "Losing something feels about twice as bad as gaining the same thing feels good.",
+    html: `<div class="big num">🔥 12</div><div class="small">day streak</div><div class="seg"><button aria-pressed="true" data-f="gain">Gain framing</button><button data-f="loss">Loss framing</button></div><div data-msg style="font-weight:600">Practice today to reach 13 days.</div>`,
+    wire(d) { const m = { gain: "Practice today to reach 13 days.", loss: "Practice today or lose your 12-day streak." };
+      d.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { d.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("[data-msg]", d).textContent = m[b.dataset.f]; }); },
+    ok: "Protect progress people earned, like a streak freeze or an autosave warning.", no: "Threatening to delete work or rewards to stop someone from leaving." },
+  { name: "Price anchoring", g: "Value", what: "The first number you see sets the scale for every number after it.",
+    html: `<div class="seg"><button aria-pressed="true" data-a="1">With anchor</button><button data-a="0">No anchor</button></div><div class="plans"><div class="plan"><span class="small">Basic</span><b>40</b>coins</div><div class="plan hot"><span class="small">Plus</span><b>90</b><span data-s><s>300</s> </span>coins</div><div class="plan" data-top><span class="small">Studio</span><b>300</b>coins</div></div><div class="small" data-msg>Next to 300, 90 looks small.</div>`,
+    wire(d) { d.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const on = b.dataset.a === "1"; d.querySelectorAll("[data-a]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("[data-s]", d).style.display = on ? "" : "none"; $("[data-top]", d).classList.toggle("gone", !on); $("[data-msg]", d).textContent = on ? "Next to 300, 90 looks small." : "Alone, 90 is just 90."; }); },
+    ok: "Show the real full option first so people can compare honestly.", no: "A fake 'was' price that never existed." },
+  { name: "Reciprocity", g: "Value", what: "Give something first and people feel they owe you one back.",
+    html: `<button class="gift" data-g aria-label="Open gift">🎁</button><div class="big num" data-c style="opacity:0">+50</div><div class="small">dice rolls</div><button class="btn go" data-col>Collect</button>`,
+    wire(d) { $("[data-col]", d).onclick = $("[data-g]", d).onclick = () => { $("[data-g]", d).classList.add("open"); $("[data-c]", d).style.opacity = 1; toast("+50 dice rolls collected"); }; },
+    ok: "A free template, sample or useful tool with no strings.", no: "A 'free gift' that quietly signs people up for something." },
+  { name: "FOMO", g: "Urgency", what: "Fear of missing out makes a closing window feel bigger than it is.",
+    html: `<div class="small">Spring event ends in</div><div class="big num" data-t>02:00:00</div><button class="btn" data-j>Join event</button>`,
+    wire(d) { let s = 7200; setInterval(() => { s = s > 0 ? s - 1 : 7200; const h = String(s / 3600 | 0).padStart(2, 0), m = String(s / 60 % 60 | 0).padStart(2, 0), x = String(s % 60).padStart(2, 0); $("[data-t]", d).textContent = `${h}:${m}:${x}`; }, 1000); $("[data-j]", d).onclick = () => toast("You're in"); },
+    ok: "Real deadlines, like an event that truly ends or seats that truly sell out.", no: "A timer that resets every time the page loads." },
+  { name: "IKEA effect", g: "Value", what: "People value what they helped make more than what they were handed.",
+    html: `<div class="mug" data-m style="background:#e2583a;border-color:#e2583a"></div><div class="row" data-dots></div><div class="small" data-msg>Pick a color. It's your mug now.</div>`,
+    wire(d) { const cs = ["#e2583a", "#5b8e7d", "#f4a259", "#6b6bd6", "#2a2019"]; const box = $("[data-dots]", d);
+      cs.forEach((c, i) => { const b = document.createElement("button"); b.className = "dot"; b.style.background = c; b.setAttribute("aria-label", "Color " + (i + 1)); b.setAttribute("aria-pressed", i === 0); b.onclick = () => { box.querySelectorAll(".dot").forEach((x) => x.setAttribute("aria-pressed", x === b)); Object.assign($("[data-m]", d).style, { background: c, borderColor: c }); $("[data-msg]", d).textContent = "Nice. You made that."; }; box.append(b); }); },
+    ok: "Let people set up their space: a profile, a theme, their own first project.", no: "Making setup so long people feel stuck once they finish it." },
+  { name: "Decoy effect", g: "Value", what: "A third option that nobody should pick makes one of the others look like the obvious deal.",
+    html: `<div class="plans"><div class="plan"><span class="small">Small</span><b>30</b>coins</div><div class="plan" data-d><span class="small">Medium</span><b>65</b>coins</div><div class="plan hot"><span class="small">Large</span><b>70</b>coins</div></div><button class="btn ghost" data-x>Remove the decoy</button><div class="small" data-msg>Medium is there to make Large look cheap.</div>`,
+    wire(d) { let on = true; $("[data-x]", d).onclick = (e) => { on = !on; $("[data-d]", d).classList.toggle("gone", !on); $(".hot", d).classList.toggle("hot", on); if (on) $(".plan:last-child", d).classList.add("hot"); e.target.textContent = on ? "Remove the decoy" : "Bring it back"; $("[data-msg]", d).textContent = on ? "Medium is there to make Large look cheap." : "Without it, Small vs Large is a closer call."; }; },
+    ok: "Plan tiers that each fit a real kind of customer.", no: "A tier that exists only to push people up a level." },
+  { name: "Commitment and consistency", g: "Habit", what: "After a small yes, a bigger yes feels like staying true to yourself.",
+    html: `<div class="steps" data-st></div>`,
+    wire(d) { const s = ["Pick a goal", "Try one 2-minute lesson", "Set a weekly plan"]; const box = $("[data-st]", d); let n = 0;
+      const draw = () => { box.innerHTML = s.map((t, i) => `<button class="step ${i < n ? "done" : ""}" ${i > n ? "disabled" : ""} data-i="${i}"><i>${i < n ? "✓" : ""}</i>${t}</button>`).join(""); box.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => { if (+b.dataset.i === n) { n++; draw(); if (n === 3) toast("All set up"); } }); }; draw(); },
+    ok: "Start with a tiny first step that already helps.", no: "Getting a small yes, then hiding a big charge behind it." },
+  { name: "Sunk cost", g: "Habit", what: "People keep going so what they already put in doesn't feel wasted.",
+    html: `<div class="small" style="font-weight:600">Out of moves</div><div class="big num">1 left</div><div class="small">jelly to clear</div><button class="btn go" data-m>+5 moves for 9 coins</button>`,
+    wire(d) { $("[data-m]", d).onclick = () => toast("This is the pull. You almost had it."); },
+    ok: "Show saved progress so people can come back later without starting over.", no: "Selling 'just one more' at the moment someone is most invested." },
+  { name: "Endowed progress", g: "Habit", what: "A head start makes people more likely to finish. A card with 2 of 10 stamps beats 0 of 8.",
+    html: `<div class="stamps" data-sp></div><div class="bar2"><i data-b></i></div><button class="btn" data-a>Buy a coffee</button>`,
+    wire(d) { let n = 2; const draw = () => { $("[data-sp]", d).innerHTML = Array.from({ length: 10 }, (_, i) => `<span class="stamp ${i < n ? "on" : ""}">${i < n ? "★" : ""}</span>`).join(""); $("[data-b]", d).style.width = n * 10 + "%"; }; draw();
+      $("[data-a]", d).onclick = () => { n = n >= 10 ? 2 : n + 1; draw(); if (n === 10) toast("Free coffee earned"); }; },
+    ok: "Count steps people already did, like 'profile 40% done' after signup.", no: "Fake progress that resets or never reaches the end." },
+  { name: "Curiosity gap", g: "Hook", what: "A gap between what you know and what you want to know begs to be closed.",
+    html: `<div style="font-weight:600">The one setting most stores forget</div><p class="blur" data-b style="margin:0">Turn on low-stock alerts so you reorder before you sell out.</p><button class="btn" data-r>Reveal</button>`,
+    wire(d) { $("[data-r]", d).onclick = () => $("[data-b]", d).classList.add("show"); },
+    ok: "A teaser that the content behind it fully pays off.", no: "Clickbait where the answer is missing or behind three more clicks." },
+  { name: "Framing", g: "Value", what: "The same fact feels different depending on how it's said.",
+    html: `<div class="seg"><button aria-pressed="true" data-f="a">Frame A</button><button data-f="b">Frame B</button></div><div class="big" data-t style="font-size:28px">95% on time</div><div class="small">Same deliveries. Same numbers.</div>`,
+    wire(d) { const t = { a: "95% on time", b: "1 in 20 late" }; d.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { d.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === b)); $("[data-t]", d).textContent = t[b.dataset.f]; }); },
+    ok: "Pick the frame that is easiest to understand, like '1 in 20' over '5%'.", no: "Choosing the frame that hides a real risk." },
+  { name: "Loading the trigger", g: "Habit", what: "When people choose their own reminder time, they are far more likely to show up.",
+    html: `<div class="notif" data-n><span class="app-ic">✓</span><span><b>Time for your 10-minute lesson</b><span class="small">Your reminder</span></span></div><div class="small">Remind me tomorrow at</div><select data-s><option>7:30 AM</option><option>12:00 PM</option><option selected>8:00 PM</option></select><button class="btn" data-set>Set reminder</button>`,
+    wire(d) { $("[data-set]", d).onclick = () => { const n = $("[data-n]", d); n.classList.remove("on"); $(".small", n).textContent = "Tomorrow, " + $("[data-s]", d).value; requestAnimationFrame(() => n.classList.add("on")); setTimeout(() => n.classList.remove("on"), 2600); }; },
+    ok: "Let people pick when and how often, and make turning it off easy.", no: "Reminders people never asked for, set to the max by default." },
+  { name: "Fresh start", g: "Habit", what: "New weeks, months and birthdays feel like a clean slate, so people start things then.",
+    html: `<div class="small" style="font-weight:600;letter-spacing:.06em">MONDAY</div><div style="font:400 30px/1.1 var(--f-serif)">New week. Clean slate.</div><div class="small">Last week doesn't count against you.</div><button class="btn" data-g>Start this week</button>`,
+    wire(d) { $("[data-g]", d).onclick = () => toast("Week 1 started"); },
+    ok: "Time your 'start again' prompts to Mondays and the first of the month.", no: "Wiping someone's history without asking." },
+  { name: "Tamagotchi effect", g: "Habit", what: "People get attached to things that need their care, even digital ones.",
+    html: `<div class="plant" data-p>🌱</div><div class="meter"><i data-m></i></div><button class="btn go" data-w>Water it</button><div class="small" data-s>Thirsty soon</div>`,
+    wire(d) { let w = 70; const draw = () => { const p = $("[data-p]", d); p.textContent = w > 60 ? "🌿" : w > 25 ? "🌱" : "🥀"; p.style.filter = w > 25 ? "" : "grayscale(.7)"; Object.assign($("[data-m]", d).style, { width: w + "%", background: w > 25 ? "var(--good)" : "var(--bad)" }); $("[data-s]", d).textContent = w > 60 ? "Happy" : w > 25 ? "Thirsty soon" : "Needs water"; };
+      draw(); setInterval(() => { w = Math.max(0, w - 3); draw(); }, 700); $("[data-w]", d).onclick = () => { w = Math.min(100, w + 35); draw(); }; },
+    ok: "A small companion that celebrates real progress, like a plant that grows as you study.", no: "Making people feel guilty or punished for taking a day off." },
+  { name: "Scarcity", g: "Urgency", what: "Things seem more valuable when there are only a few left.",
+    html: `<div style="font-weight:600">Hand-thrown mug</div><div class="bar2"><i data-b style="width:30%;background:var(--warn)"></i></div><div class="small" data-l>Only 3 left in stock</div><button class="btn" data-b2>Add to cart</button>`,
+    wire(d) { let n = 3; $("[data-b2]", d).onclick = () => { if (!n) return toast("Sold out"); n--; $("[data-b]", d).style.width = n * 10 + "%"; $("[data-l]", d).textContent = n ? `Only ${n} left in stock` : "Sold out"; toast("Added"); }; },
+    ok: "Show real stock counts from your inventory.", no: "'Only 2 left!' on an item you have hundreds of." },
+  { name: "Status", g: "Social", what: "People work for visible rank and recognition, not just the reward itself.",
+    html: `<div class="tier" data-t><span style="color:#a0692e">Bronze</span><span style="color:#8b96a3">Silver</span><span style="color:#c39a1d">Gold</span></div><div class="bar2"><i data-b></i></div><div class="small" data-s>120 of 300 points to Silver</div><button class="btn" data-a>Finish a lesson +60</button>`,
+    wire(d) { let p = 120; const draw = () => { const lvl = p >= 600 ? 2 : p >= 300 ? 1 : 0; d.querySelectorAll("[data-t] span").forEach((s, i) => s.classList.toggle("on", i === lvl)); const next = [300, 600, 600][lvl]; $("[data-b]", d).style.width = Math.min(100, p / next * 100) + "%"; $("[data-s]", d).textContent = lvl === 2 ? "Gold. Top tier." : `${p} of ${next} points to ${["Silver", "Gold"][lvl]}`; };
+      draw(); $("[data-a]", d).onclick = () => { const before = p; p = p >= 600 ? 120 : p + 60; draw(); if ((before < 300 && p >= 300) || (before < 600 && p >= 600)) toast("Level up"); }; },
+    ok: "Badges for real skill or milestones people are proud of.", no: "Tiers you can only reach by paying." },
+  { name: "Social proof", g: "Social", what: "When unsure, people copy what others like them did.",
+    html: `<div class="rate"><div><div class="big num">4.8</div><div class="small">out of 5</div></div><div class="lines"><div>★★★★★<span class="bar2"><i style="width:86%"></i></span></div><div>★★★★<span class="bar2"><i style="width:9%"></i></span></div><div>★★★<span class="bar2"><i style="width:3%"></i></span></div><div>★★<span class="bar2"><i style="width:1%"></i></span></div><div>★<span class="bar2"><i style="width:1%"></i></span></div></div></div><div class="small">2,140 ratings from local shops (sample data)</div>`,
+    wire() {},
+    ok: "Real reviews, real counts, including the bad ones.", no: "Fake reviews or '500 people are viewing this' made up on the spot." },
+  { name: "Social currency", g: "Social", what: "People share things that make them look good, smart or in the know.",
+    html: `<div class="share"><span style="opacity:.85;font-size:12px">MY YEAR IN READING</span><b>42 books</b><span style="font-size:13px">More than 91% of readers</span></div><button class="btn" data-s>Share my card</button>`,
+    wire(d) { $("[data-s]", d).onclick = async () => { const text = "I read 42 books this year, more than 91% of readers."; try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); toast("Copied to share"); } } catch {} }; },
+    ok: "Shareable results people are glad to post, like a year in review.", no: "Posting for people without asking, or nagging them to share." },
+  { name: "Identity-based habits", g: "Habit", what: "'I am a runner' sticks better than 'I want to run'. Habits last when they become who you are.",
+    html: `<div class="seg"><button aria-pressed="true" data-f="g">Goal</button><button data-f="i">Identity</button></div><div data-t style="font:400 30px/1.1 var(--f-serif)">I want to read more.</div><div class="small" data-s>A goal you reach and then stop.</div>`,
+    wire(d) { const t = { g: ["I want to read more.", "A goal you reach and then stop."], i: ["I'm a reader.", "Who you are, so you keep going."] }; d.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { d.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", x === b)); [$("[data-t]", d).textContent, $("[data-s]", d).textContent] = t[b.dataset.f]; }); },
+    ok: "Copy that helps people see themselves as the person they want to be.", no: "Shaming people for not living up to the label." },
+];
+
+const grid = $("#grid");
+P.forEach((p, i) => {
+  const id = p.name.toLowerCase().replace(/[^a-z]+/g, "-");
+  const el = document.createElement("article");
+  el.className = "p glass"; el.id = id; el.dataset.g = p.g;
+  el.innerHTML = `<header><span class="n">${String(i + 1).padStart(2, "0")}</span><h2>${p.name}</h2><span class="tag">${p.g}</span></header><p class="what">${p.what}</p><div class="demo">${p.html}</div><div class="rules"><div class="ok"><b>Use it:</b>${p.ok}</div><div class="no"><b>Don't:</b>${p.no}</div></div>`;
+  grid.append(el);
+  p.wire($(".demo", el));
+});
+
+const groups = ["All", "Hook", "Value", "Urgency", "Habit", "Social"];
+const chips = $("#chips");
+groups.forEach((g) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = g; b.setAttribute("aria-pressed", g === "All");
+  b.onclick = () => { chips.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); grid.querySelectorAll(".p").forEach((c) => c.hidden = g !== "All" && c.dataset.g !== g); };
+  chips.append(b);
+});
+
+$("#theme").onclick = () => {
+  const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("pp-theme", r.dataset.theme); } catch {}
+};
+try { const t = localStorage.getItem("pp-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+</body>
+</html>
